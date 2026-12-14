@@ -1,0 +1,162 @@
+[
+ {
+  "name": "link https 자동 보정",
+  "pass": true,
+  "detail": "https://github.com/j41945732-a11y"
+ },
+ {
+  "name": "canvas 보임",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "link QR 디코드",
+  "pass": true,
+  "detail": "https://github.com/j41945732-a11y"
+ },
+ {
+  "name": "wifi 표준 문자열",
+  "pass": true,
+  "detail": "WIFI:T:WPA;S:GANGSEOG_5G;P:pass1234\\;test;;"
+ },
+ {
+  "name": "wifi QR 디코드",
+  "pass": true,
+  "detail": "WIFI:T:WPA;S:GANGSEOG_5G;P:pass1234\\;test;;"
+ },
+ {
+  "name": "wifi hidden/WEP",
+  "pass": true,
+  "detail": "WIFI:T:WEP;S:GANGSEOG_5G;P:pass1234\\;test;H:true;;"
+ },
+ {
+  "name": "wifi nopass 비밀번호 생략",
+  "pass": true,
+  "detail": "WIFI:T:nopass;S:GANGSEOG_5G;;"
+ },
+ {
+  "name": "vCard BEGIN/END",
+  "pass": true,
+  "detail": "BEGIN:VCARD VERSION:3.0 N:박강석;;; FN:박강석 ORG:영천전자고 2학년 TEL;TYPE=CELL:01012345678 EMAIL:me@example.com NOTE:영천전자고 2학년 END:"
+ },
+ {
+  "name": "vCard QR 디코드(한글 포함)",
+  "pass": false,
+  "detail": "BEGIN:VCARD\r\nVERSION:3.0\r\nN:박강석;;;\r\nFN:박강석\r\nORG:영천전자고 2학년\r\nT"
+ },
+ {
+  "name": "tel 페이로드",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "sms 페이로드",
+  "pass": true,
+  "detail": "SMSTO:01012345678:안녕하세요"
+ },
+ {
+  "name": "mailto 페이로드",
+  "pass": true,
+  "detail": "mailto:me@example.com?body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94"
+ },
+ {
+  "name": "계좌 페이로드",
+  "pass": true,
+  "detail": "토스뱅크 1000-1234-5678 예금주:박강석"
+ },
+ {
+  "name": "메모 페이로드",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "로고 선택 시 H등급",
+  "pass": true,
+  "detail": "H 등급"
+ },
+ {
+  "name": "라벨 입력 보임",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "커스텀(보라/도트/이모지/라벨) 디코드",
+  "pass": false,
+  "detail": null
+ },
+ {
+  "name": "원형 모듈 디코드",
+  "pass": false,
+  "detail": null
+ },
+ {
+  "name": "저대비 경고 표시",
+  "pass": true,
+  "detail": "색 대비가 낮습니다(대비 2.9:1). 인식이 안 될 수 있으니 더 진한 색을 쓰세요."
+ },
+ {
+  "name": "경고 해제",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "PNG 다운로드",
+  "pass": true,
+  "detail": "1025x1112 qr-studio-20261215-0132.png"
+ },
+ {
+  "name": "내보낸 PNG 디코드",
+  "pass": true,
+  "detail": "https://example.com/hello"
+ },
+ {
+  "name": "SVG 다운로드",
+  "pass": true,
+  "detail": 10548
+ },
+ {
+  "name": "SVG 파일명",
+  "pass": true,
+  "detail": "qr-studio-20261215-0132.svg"
+ },
+ {
+  "name": "히스토리 1건 이상",
+  "pass": true,
+  "detail": 1
+ },
+ {
+  "name": "새로고침 후 히스토리 유지",
+  "pass": true,
+  "detail": 1
+ },
+ {
+  "name": "히스토리 불러오기",
+  "pass": true,
+  "detail": "https://example.com/hello"
+ },
+ {
+  "name": "불러온 디자인 복원",
+  "pass": true,
+  "detail": "H 등급"
+ },
+ {
+  "name": "사진 인식(현재 QR)",
+  "pass": false,
+  "detail": ""
+ },
+ {
+  "name": "사진 인식(업로드 PNG)",
+  "pass": true,
+  "detail": "https://example.com/hello"
+ },
+ {
+  "name": "테마 전환",
+  "pass": true,
+  "detail": "dark"
+ },
+ {
+  "name": "콘솔 에러 0건",
+  "pass": true,
+  "detail": []
+ }
+]

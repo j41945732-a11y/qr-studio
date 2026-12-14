@@ -1,0 +1,4 @@
+qa/run.log
+qa/results-*.json
+qa/matrix.json
+shots/_*

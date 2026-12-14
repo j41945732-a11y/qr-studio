@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>만능 QR 스튜디오 — QR STUDIO</title>
+<meta name="description" content="링크·와이파이·명함·연락처·계좌까지, 디자인까지 바꿀 수 있는 한국어 QR 생성기. 설치 없이 브라우저에서 바로.">
+<meta name="theme-color" content="#f4f5f9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235b5bd6'/%3E%3Cg fill='%23fff'%3E%3Crect x='12' y='12' width='16' height='16' rx='3'/%3E%3Crect x='36' y='12' width='16' height='16' rx='3'/%3E%3Crect x='12' y='36' width='16' height='16' rx='3'/%3E%3Crect x='36' y='36' width='6' height='6'/%3E%3Crect x='46' y='36' width='6' height='6'/%3E%3Crect x='36' y='46' width='6' height='6'/%3E%3Crect x='46' y='46' width='6' height='6'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="app-header">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true">▦</span>
+    <span class="brand-text">
+      <strong>만능 QR 스튜디오</strong>
+      <small>QR STUDIO</small>
+    </span>
+  </div>
+  <button id="themeToggle" class="icon-btn" type="button" aria-label="다크 모드로 바꾸기" title="테마 전환">
+    <span id="themeIcon">🌙</span>
+  </button>
+</header>
+
+<nav class="tabs" id="tabs" role="tablist" aria-label="QR 종류">
+  <button class="tab is-active" role="tab" data-mode="link" aria-selected="true">링크·텍스트</button>
+  <button class="tab" role="tab" data-mode="wifi" aria-selected="false">와이파이</button>
+  <button class="tab" role="tab" data-mode="vcard" aria-selected="false">명함</button>
+  <button class="tab" role="tab" data-mode="contact" aria-selected="false">전화·문자</button>
+  <button class="tab" role="tab" data-mode="bank" aria-selected="false">계좌·메모</button>
+  <button class="tab" role="tab" data-mode="scan" aria-selected="false">사진 인식</button>
+  <button class="tab" role="tab" data-mode="history" aria-selected="false">히스토리</button>
+</nav>
+
+<main class="layout">
+
+  <!-- ───────────── form column ───────────── -->
+  <section class="form-col">
+
+    <!-- 링크 / 텍스트 -->
+    <div class="card panel is-active" id="panel-link" role="tabpanel">
+      <h2 class="card-title">링크 · 텍스트</h2>
+      <p class="card-sub">주소를 넣으면 바로 스캔되는 QR이 됩니다.</p>
+      <label class="field">
+        <span class="field-label">내용</span>
+        <textarea id="linkText" rows="3" placeholder="example.com 또는 안녕하세요!"></textarea>
+      </label>
+      <div class="quick-row">
+        <button class="chip" type="button" data-link-sample="https://github.com/j41945732-a11y">예시 링크</button>
+        <button class="chip" type="button" data-link-sample="QR 스튜디오에서 만든 QR입니다.">예시 문구</button>
+      </div>
+      <label class="switch-row">
+        <input type="checkbox" id="linkHttps" checked>
+        <span><strong>https:// 자동 붙이기</strong><small>주소처럼 보이면 https://를 앞에 붙입니다.</small></span>
+      </label>
+    </div>
+
+    <!-- 와이파이 -->
+    <div class="card panel" id="panel-wifi" role="tabpanel" hidden>
+      <h2 class="card-title">와이파이 자동 연결</h2>
+      <p class="card-sub">손님이 QR만 찍으면 비밀번호 입력 없이 접속합니다.</p>
+      <label class="field">
+        <span class="field-label">네트워크 이름 (SSID)</span>
+        <input type="text" id="wifiSsid" placeholder="예: GANGSEOG_5G" autocomplete="off">
+      </label>
+      <label class="field">
+        <span class="field-label">비밀번호</span>
+        <input type="text" id="wifiPass" placeholder="예: 12345678" autocomplete="off">
+      </label>
+      <label class="field">
+        <span class="field-label">암호화 방식</span>
+        <select id="wifiEnc">
+          <option value="WPA" selected>WPA / WPA2 / WPA3</option>
+          <option value="WEP">WEP</option>
+          <option value="nopass">없음 (개방형)</option>
+        </select>
+      </label>
+      <label class="switch-row">
+        <input type="checkbox" id="wifiHidden">
+        <span><strong>숨겨진 네트워크</strong><small>SSID를 방송하지 않는 공유기일 때 켜세요.</small></span>
+      </label>
+    </div>
+
+    <!-- 명함 vCard -->
+    <div class="card panel" id="panel-vcard" role="tabpanel" hidden>
+      <h2 class="card-title">연락처 명함 (vCard)</h2>
+      <p class="card-sub">찍으면 연락처에 바로 저장할 수 있는 표준 명함입니다.</p>
+      <label class="field">
+        <span class="field-label">이름</span>
+        <input type="text" id="vcName" placeholder="예: 박강석" autocomplete="off">
+      </label>
+      <label class="field">
+        <span class="field-label">전화번호</span>
+        <input type="tel" id="vcTel" placeholder="예: 010-1234-5678" autocomplete="off">
+      </label>
+      <label class="field">
+        <span class="field-label">이메일</span>
+        <input type="email" id="vcEmail" placeholder="예: me@example.com" autocomplete="off">
+      </label>
+      <label class="field">
+        <span class="field-label">소속 / 메모</span>
+        <input type="text" id="vcOrg" placeholder="예: 영천전자고 2학년 · 개발 동아리" autocomplete="off">
+      </label>
+    </div>
+
+    <!-- 전화 / 문자 / 이메일 -->
+    <div class="card panel" id="panel-contact" role="tabpanel" hidden>
+      <h2 class="card-title">전화 · 문자 · 이메일</h2>
+      <p class="card-sub">찍으면 전화가 걸리거나, 문자가 미리 채워집니다.</p>
+      <div class="seg" id="contactKind" role="group" aria-label="연락 방식">
+        <button class="seg-btn is-active" type="button" data-contact="tel">전화</button>
+        <button class="seg-btn" type="button" data-contact="sms">문자</button>
+        <button class="seg-btn" type="button" data-contact="email">이메일</button>
+      </div>
+      <label class="field">
+        <span class="field-label" id="contactValueLabel">받는 번호</span>
+        <input type="text" id="contactValue" placeholder="예: 010-1234-5678" autocomplete="off">
+      </label>
+      <label class="field" id="contactMsgField" hidden>
+        <span class="field-label">기본 메시지</span>
+        <textarea id="contactMsg" rows="2" placeholder="예: 단체방 초대 링크 보내드릴게요"></textarea>
+      </label>
+    </div>
+
+    <!-- 계좌 / 메모 -->
+    <div class="card panel" id="panel-bank" role="tabpanel" hidden>
+      <h2 class="card-title">계좌 · 간편 메모</h2>
+      <p class="card-sub">이체할 계좌를 불러주거나, 짧은 메모를 QR에 담습니다.</p>
+      <div class="seg" id="bankKind" role="group" aria-label="형식">
+        <button class="seg-btn is-active" type="button" data-bank="account">계좌 안내</button>
+        <button class="seg-btn" type="button" data-bank="memo">자유 메모</button>
+      </div>
+      <div id="bankAccountBlock">
+        <label class="field">
+          <span class="field-label">은행</span>
+          <input type="text" id="bankName" list="bankList" placeholder="예: 토스뱅크" autocomplete="off">
+          <datalist id="bankList">
+            <option value="KB국민은행"></option><option value="신한은행"></option><option value="우리은행"></option>
+            <option value="하나은행"></option><option value="NH농협은행"></option><option value="IBK기업은행"></option>
+            <option value="카카오뱅크"></option><option value="토스뱅크"></option><option value="케이뱅크"></option>
+            <option value="새마을금고"></option><option value="우체국"></option>
+          </datalist>
+        </label>
+        <label class="field">
+          <span class="field-label">계좌번호</span>
+          <input type="text" id="bankAccount" inputmode="numeric" placeholder="예: 1000-1234-5678" autocomplete="off">
+        </label>
+        <label class="field">
+          <span class="field-label">예금주</span>
+          <input type="text" id="bankHolder" placeholder="예: 박강석" autocomplete="off">
+        </label>
+      </div>
+      <label class="field" id="bankMemoBlock" hidden>
+        <span class="field-label">메모 내용</span>
+        <textarea id="bankMemo" rows="3" placeholder="예: 사물함 12번 / 3교시 쉬는 시간"></textarea>
+      </label>
+    </div>
+
+    <!-- 사진 인식 -->
+    <div class="card panel" id="panel-scan" role="tabpanel" hidden>
+      <h2 class="card-title">QR 사진 인식</h2>
+      <p class="card-sub">가지고 있는 QR 사진을 올리면 내용을 읽어 줍니다. 사진은 기기 밖으로 나가지 않습니다.</p>
+      <input type="file" id="scanFile" accept="image/*" class="file-input">
+      <label class="file-drop" for="scanFile">
+        <span class="file-drop-icon" aria-hidden="true">🖼️</span>
+        <span><strong>QR 사진 고르기</strong><small>갤러리에서 선택하거나 카메라로 찍은 사진</small></span>
+      </label>
+      <button class="btn ghost full" type="button" id="scanCurrent">지금 미리보기 QR 읽기</button>
+      <div class="scan-result" id="scanResult" hidden>
+        <div class="scan-head"><span id="scanType">텍스트</span><button class="chip" type="button" id="scanCopy">복사</button></div>
+        <pre id="scanText"></pre>
+        <button class="btn tiny" type="button" id="scanToEditor">이 내용으로 QR 만들기</button>
+      </div>
+      <canvas id="scanCanvas" hidden></canvas>
+    </div>
+
+    <!-- 히스토리 -->
+    <div class="card panel" id="panel-history" role="tabpanel" hidden>
+      <h2 class="card-title">최근 만든 QR</h2>
+      <p class="card-sub">이 기기에만 저장됩니다. 눌러서 다시 불러오세요.</p>
+      <div id="historyList" class="history-list"></div>
+      <button class="btn ghost full" type="button" id="historyClear">히스토리 비우기</button>
+    </div>
+
+    <!-- 디자인 -->
+    <div class="card design-card">
+      <h2 class="card-title">디자인</h2>
+
+      <div class="field">
+        <span class="field-label">색상 프리셋</span>
+        <div class="presets" id="presets">
+          <button class="preset is-active" type="button" data-fg="#101322" data-bg="#ffffff" style="--p-fg:#101322;--p-bg:#ffffff" aria-label="검정·흰색"><i></i></button>
+          <button class="preset" type="button" data-fg="#1b2a6b" data-bg="#ffffff" style="--p-fg:#1b2a6b;--p-bg:#ffffff" aria-label="네이비·흰색"><i></i></button>
+          <button class="preset" type="button" data-fg="#0b6b4f" data-bg="#ffffff" style="--p-fg:#0b6b4f;--p-bg:#ffffff" aria-label="에메랄드·흰색"><i></i></button>
+          <button class="preset" type="button" data-fg="#5b2a86" data-bg="#ffffff" style="--p-fg:#5b2a86;--p-bg:#ffffff" aria-label="퍼플·흰색"><i></i></button>
+          <button class="preset" type="button" data-fg="#b3450b" data-bg="#ffffff" style="--p-fg:#b3450b;--p-bg:#ffffff" aria-label="오렌지·흰색"><i></i></button>
+          <button class="preset" type="button" data-fg="#7a1020" data-bg="#fff4e6" style="--p-fg:#7a1020;--p-bg:#fff4e6" aria-label="레드·크림"><i></i></button>
+          <button class="preset" type="button" data-fg="#101322" data-bg="#e8f1ff" style="--p-fg:#101322;--p-bg:#e8f1ff" aria-label="검정·하늘"><i></i></button>
+          <button class="preset" type="button" data-fg="#f5f7ff" data-bg="#101322" style="--p-fg:#f5f7ff;--p-bg:#101322" aria-label="흰색·검정 반전"><i></i></button>
+        </div>
+      </div>
+
+      <div class="color-row">
+        <label class="color-field">
+          <span>전경</span>
+          <input type="color" id="fgColor" value="#101322">
+          <input type="text" id="fgHex" class="hex" value="#101322" spellcheck="false" aria-label="전경색 코드">
+        </label>
+        <label class="color-field">
+          <span>배경</span>
+          <input type="color" id="bgColor" value="#ffffff">
+          <input type="text" id="bgHex" class="hex" value="#ffffff" spellcheck="false" aria-label="배경색 코드">
+        </label>
+      </div>
+
+      <div class="field">
+        <span class="field-label">모듈 모양</span>
+        <div class="seg" id="styleSeg" role="group" aria-label="모듈 모양">
+          <button class="seg-btn is-active" type="button" data-style="square">사각</button>
+          <button class="seg-btn" type="button" data-style="dot">둥근 도트</button>
+          <button class="seg-btn" type="button" data-style="circle">원형</button>
+        </div>
+        <small class="hint">세 모서리의 큰 눈은 인식률을 위해 사각으로 유지됩니다.</small>
+      </div>
+
+      <div class="field">
+        <span class="field-label">오류 복원 등급 <em id="ecHelp">M · 15%</em></span>
+        <div class="seg" id="ecSeg" role="group" aria-label="오류 복원 등급">
+          <button class="seg-btn" type="button" data-ec="L">L</button>
+          <button class="seg-btn is-active" type="button" data-ec="M">M</button>
+          <button class="seg-btn" type="button" data-ec="Q">Q</button>
+          <button class="seg-btn" type="button" data-ec="H">H</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="field-label">가운데 로고</span>
+        <div class="seg" id="logoModeSeg" role="group" aria-label="로고 종류">
+          <button class="seg-btn is-active" type="button" data-logo="none">없음</button>
+          <button class="seg-btn" type="button" data-logo="emoji">이모지</button>
+          <button class="seg-btn" type="button" data-logo="image">이미지</button>
+        </div>
+      </div>
+      <div class="logo-edit" id="logoEmojiBlock" hidden>
+        <input type="text" id="logoEmoji" value="😀" maxlength="4" aria-label="가운데 이모지">
+        <div class="emoji-row" id="emojiRow">
+          <button type="button" data-emoji="😀">😀</button>
+          <button type="button" data-emoji="☕">☕</button>
+          <button type="button" data-emoji="📶">📶</button>
+          <button type="button" data-emoji="💳">💳</button>
+          <button type="button" data-emoji="📞">📞</button>
+          <button type="button" data-emoji="🎵">🎵</button>
+          <button type="button" data-emoji="🏫">🏫</button>
+          <button type="button" data-emoji="❤️">❤️</button>
+        </div>
+      </div>
+      <div class="logo-edit" id="logoImageBlock" hidden>
+        <input type="file" id="logoFile" accept="image/*" class="file-input">
+        <label class="btn tiny ghost" for="logoFile">로컬 이미지 선택</label>
+        <span class="logo-filename" id="logoFileName">선택된 파일 없음</span>
+      </div>
+
+      <label class="switch-row">
+        <input type="checkbox" id="frameToggle">
+        <span><strong>하단 라벨</strong><small>QR 아래에 한 줄 안내문을 넣습니다.</small></span>
+      </label>
+      <label class="field" id="frameTextField" hidden>
+        <input type="text" id="frameText" value="스캔해 주세요" maxlength="24" aria-label="하단 라벨 문구">
+      </label>
+    </div>
+  </section>
+
+  <!-- ───────────── preview column ───────────── -->
+  <section class="preview-col">
+    <div class="card preview-card">
+      <div class="preview-head">
+        <span class="preview-title" id="previewTitle">링크 QR</span>
+        <span class="badge" id="ecBadge">M 등급</span>
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="qrCanvas" width="300" height="300" aria-label="QR 미리보기"></canvas>
+        <div class="preview-empty" id="previewEmpty">내용을 입력하면<br>여기에 QR이 나타납니다</div>
+      </div>
+
+      <div class="warn" id="warnBox" hidden></div>
+
+      <div class="payload-row">
+        <code id="payloadText" class="payload"></code>
+        <button class="chip" type="button" id="copyPayload" aria-label="담긴 내용 복사">복사</button>
+      </div>
+
+      <div class="actions" id="actionRow">
+        <button class="btn" type="button" data-act="png">PNG 저장</button>
+        <button class="btn ghost" type="button" data-act="svg">SVG 저장</button>
+        <button class="btn ghost" type="button" data-act="copy">이미지 복사</button>
+        <button class="btn ghost" type="button" data-act="save">히스토리 저장</button>
+      </div>
+    </div>
+
+    <p class="privacy-note">🔒 입력한 내용은 서버로 보내지 않고 이 브라우저 안에서만 QR로 만듭니다.</p>
+  </section>
+</main>
+
+<div class="action-bar" id="actionBar">
+  <button class="btn" type="button" data-act="png">PNG</button>
+  <button class="btn ghost" type="button" data-act="svg">SVG</button>
+  <button class="btn ghost" type="button" data-act="copy">복사</button>
+  <button class="btn ghost" type="button" data-act="save">저장</button>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="vendor/qrcode.js"></script>
+<script src="vendor/jsQR.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
