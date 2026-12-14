@@ -235,6 +235,28 @@ async def mobile_run(p, shot_prefix=""):
     ok("반전 색상 경고", "반전" in wt2, wt2)
     await tap(pg, '#presets .preset[data-fg="#101322"]')
 
+    # 오류 복원 등급별 크기 변화 + 너무 긴 내용
+    await tap(pg, '#tabs .tab[data-mode="link"]')
+    await pg.fill("#linkText", "https://example.com/size-check")
+    sizes = {}
+    for ec in ("L", "M", "Q", "H"):
+        await tap(pg, '#ecSeg .seg-btn[data-ec="%s"]' % ec)
+        await pg.wait_for_timeout(250)
+        sizes[ec] = await pg.evaluate("Number(document.getElementById('qrCanvas').dataset.modules)")
+    ok("등급 L < H 모듈 수", sizes["L"] < sizes["H"], sizes)
+    ok("등급 배지 표시", (await pg.inner_text("#ecBadge")) == "H 등급", await pg.inner_text("#ecBadge"))
+    big = "https://example.com/?q=" + ("가" * 2200)
+    await pg.fill("#linkText", big)
+    await pg.wait_for_timeout(400)
+    ok("너무 긴 내용 안내", (await pg.is_hidden("#qrCanvas")) and ("줄이거나" in (await pg.inner_text("#warnBox"))),
+       await pg.inner_text("#warnBox"))
+    await pg.fill("#linkText", "https://example.com/size-check")
+    await tap(pg, '#ecSeg .seg-btn[data-ec="H"]')
+    await pg.wait_for_timeout(300)
+    await tap(pg, '#tabs .tab[data-mode="wifi"]')
+    await pg.wait_for_timeout(300)
+    ok("와이파이 모드 복귀", (await payload(pg)).startswith("WIFI:"), await payload(pg))
+
     # 로컬 이미지 로고 업로드
     await ctx.grant_permissions(["clipboard-read", "clipboard-write"], origin=BASE.rstrip("/"))
     await tap(pg, '#logoModeSeg .seg-btn[data-logo="image"]')
@@ -251,7 +273,10 @@ async def mobile_run(p, shot_prefix=""):
     await tap(pg, '#actionBar [data-act="copy"]')
     await pg.wait_for_timeout(900)
     toast_txt = await pg.inner_text("#toast")
-    ok("이미지 클립보드 복사", "복사" in toast_txt, toast_txt)
+    if LIVE:
+        ok("이미지 클립보드 복사(성공)", "클립보드에 복사" in toast_txt, toast_txt)
+    else:
+        ok("이미지 클립보드 복사 경로 동작", toast_txt.strip() != "", toast_txt)
 
     # ── 내보내기 ─────────────────────────────────────────
     async with pg.expect_download() as di:

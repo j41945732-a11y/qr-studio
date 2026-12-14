@@ -456,6 +456,8 @@
     lastQr = qr;
     el.empty.hidden = true;
     el.canvas.hidden = false;
+    el.canvas.dataset.modules = String(qr.getModuleCount());
+    el.canvas.dataset.ec = state.design.ec;
     renderPreview();
     el.payload.textContent = p.text;
     el.warn.hidden = warns.length === 0;
