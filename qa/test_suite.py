@@ -258,7 +258,9 @@ async def mobile_run(p, shot_prefix=""):
     ok("와이파이 모드 복귀", (await payload(pg)).startswith("WIFI:"), await payload(pg))
 
     # 로컬 이미지 로고 업로드
-    await ctx.grant_permissions(["clipboard-read", "clipboard-write"], origin=BASE.rstrip("/"))
+    from urllib.parse import urlsplit
+    o = urlsplit(BASE)
+    await ctx.grant_permissions(["clipboard-read", "clipboard-write"], origin="%s://%s" % (o.scheme, o.netloc))
     await tap(pg, '#logoModeSeg .seg-btn[data-logo="image"]')
     await pg.wait_for_timeout(200)
     await pg.set_input_files("#logoFile", os.path.join(SHOTS, "_m_link.png"))

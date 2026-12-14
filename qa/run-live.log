@@ -1,0 +1,67 @@
+PASS 모바일 페이지 로드  | 만능 QR 스튜디오 — QR STUDIO
+PASS 링크 https 자동 보정  | https://github.com/j41945732-a11y
+PASS canvas 렌더링  | 592
+PASS 링크 QR 실제 디코드  | https://github.com/j41945732-a11y
+PASS 내용 미입력 시 빈 상태
+PASS Wi-Fi 표준 문자열  | WIFI:T:WPA;S:GANGSEOG_5G;P:pass1234;;
+PASS Wi-Fi QR 디코드  | WIFI:T:WPA;S:GANGSEOG_5G;P:pass1234;;
+PASS Wi-Fi 숨김+WEP  | WIFI:T:WEP;S:GANGSEOG_5G;P:pass1234;H:true;;
+PASS Wi-Fi 개방형은 P 생략  | WIFI:T:nopass;S:GANGSEOG_5G;H:true;;
+PASS vCard 구조  | BEGIN:VCARD | VERSION:3.0 | N:박강석;;; | FN:박강석 | ORG:영천전자고 2학년 | TEL;TYPE=CELL:01012345678 | EMAIL:me@example.com 
+PASS vCard QR 디코드(한글)  | BEGIN:VCARD
+VERSION:3.0
+N:박강석;;;
+FN:박강석
+ORG:영천전자고 2학년
+T
+PASS tel 페이로드
+PASS sms 페이로드  | SMSTO:01012345678:안녕하세요
+PASS mailto 페이로드  | mailto:me@example.com?body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94
+PASS 계좌 페이로드  | 토스뱅크 1000-1234-5678 예금주:박강석
+PASS 자유 메모 페이로드
+PASS 로고 선택 시 H 자동 전환  | H 등급
+PASS 라벨 입력 노출
+PASS 프레임 라벨이 미리보기에 반영
+PASS 커스텀(네이비·도트·이모지·라벨) 디코드  | WIFI:T:WPA;S:GANGSEOG_5G;P:pass1234;;
+PASS 원형 스타일 디코드  | WIFI:T:WPA;S:GANGSEOG_5G;P:pass1234;;
+PASS 저대비 경고  | 색 대비가 낮습니다(대비 2.0:1). 인식이 안 될 수 있으니 더 진한 색을 쓰세요.
+PASS 프리셋으로 경고 해제
+PASS 반전 색상 경고  | 전경이 배경보다 밝은 반전 색상입니다. 일부 카메라·앱은 이런 QR을 읽지 못합니다.
+PASS 등급 L < H 모듈 수  | {'L': 25, 'M': 29, 'Q': 29, 'H': 33}
+PASS 등급 배지 표시  | H 등급
+PASS 너무 긴 내용 안내  | 입력한 내용을 줄이거나 오류 복원 등급을 낮춰 보세요. (현재 H 등급)
+PASS 와이파이 모드 복귀  | WIFI:T:WPA;S:GANGSEOG_5G;P:pass1234;;
+PASS 로컬 이미지 로고 업로드  | _m_link.png
+PASS 이미지 로고도 H등급  | H 등급
+PASS 이미지 로고 QR 디코드  | WIFI:T:WPA;S:GANGSEOG_5G;P:pass1234;;
+PASS 이미지 클립보드 복사(성공)  | 이미지를 클립보드에 복사했습니다
+PASS PNG 다운로드  | (1035, 1123) qr-studio-20261215-0200.png
+PASS 내보낸 PNG 디코드  | WIFI:T:WPA;S:GANGSEOG_5G;P:pass1234;;
+PASS SVG 다운로드  | 23536 bytes
+PASS SVG 파일명  | qr-studio-20261215-0200.svg
+PASS 히스토리 저장  | 3
+PASS 새로고침 후 히스토리 유지  | 3
+PASS 히스토리 불러오기(내용)  | BEGIN:VCARD
+VERSION:3.0
+N:박강석;;;
+FN:박
+PASS 히스토리 불러오기(디자인)  | H 등급
+PASS 히스토리 삭제
+PASS 사진 인식(업로드한 PNG)  | WIFI:T:WPA;S:GANGSEOG_5G;P:pass1234;;
+PASS 인식 결과 종류 표시  | 와이파이
+PASS 현재 미리보기 QR 읽기  | BEGIN:VCARD
+VERSION:3.0
+N:박강석;;;
+FN:박
+PASS 다크 테마 전환
+PASS 테마 새로고침 유지
+PASS 가로 스크롤 없음(390px)  | {'iw': 390, 'sw': 390}
+PASS 모바일 하단 버튼 화면 안
+PASS 콘솔 에러 0건  | []
+PASS 데스크톱 2단 레이아웃  | {'formX': 176, 'prevX': 834, 'prevW': 430}
+PASS 데스크톱 카드형 액션 버튼 노출
+PASS 데스크톱 PNG 다운로드  | (1023, 1116)
+PASS 데스크톱 PNG 디코드  | https://example.com/desk
+PASS 데스크톱 콘솔 에러 0건  | []
+
+== 54/54 passed ==
