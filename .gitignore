@@ -1,4 +1,8 @@
-qa/run.log
+qa/run*.log
 qa/results-*.json
+qa/local-results.json
 qa/matrix.json
+qa/server*.log
+__pycache__/
+*.pyc
 shots/_*
