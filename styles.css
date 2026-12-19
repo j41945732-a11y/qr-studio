@@ -580,3 +580,31 @@ input[type="color"]::-webkit-color-swatch { border: 0; border-radius: 7px; }
   .action-bar { display: none !important; }
   .canvas-wrap { min-height: 0; }
 }
+
+/* ── site footer · 허브 링크 + 하단 수익화 슬롯 ── */
+.site-foot {
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  max-width: 1120px; margin: 0 auto; padding: 18px 16px 8px;
+}
+.site-foot::before {
+  content: ""; display: block; width: 100%; height: 1px; background: var(--line); margin-bottom: 2px;
+}
+.hub-link {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 38px;
+  padding: 8px 16px; border-radius: 999px;
+  background: var(--surface); border: 1px solid var(--line);
+  color: var(--ink); font-size: 12.5px; font-weight: 600; text-decoration: none;
+  box-shadow: var(--shadow); transition: border-color .15s, color .15s;
+}
+.hub-link:hover, .hub-link:focus-visible { border-color: var(--accent); color: var(--accent); }
+.ad-slot {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  width: 100%; max-width: 520px; min-height: 44px; padding: 8px 12px;
+  border: 1px dashed var(--line); border-radius: 14px;
+  background: var(--surface-2); color: var(--muted); font-size: 11px;
+}
+.ad-tag {
+  font-size: 8.5px; font-weight: 800; letter-spacing: .08em; line-height: 1;
+  padding: 3px 5px; border-radius: 5px;
+  background: var(--accent-soft); color: var(--accent);
+}

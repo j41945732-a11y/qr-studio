@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://j41945732-a11y.github.io/qr-studio/sitemap.xml
